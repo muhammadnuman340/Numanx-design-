@@ -1,1 +1,50 @@
-# Numanx-design-
+# NumanX Design
+
+The design system behind NumanX Studio pages: colours, type, and ready-made components, taken from the [NumanX Websites](https://github.com/muhammadnuman340/Numanx-web) sales page.
+
+**Idea:** a bright bazaar signboard. Yellow board, black lettering, the offer painted large.
+**Voice:** a confident local shop offer, plain words, no hype.
+**Colour rule:** signboard yellow ground, black ink, WhatsApp green only on the action.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `tokens/tokens.json` | All tokens (colour, font, size, radius, shadow, layout) as data |
+| `css/tokens.css` | The same tokens as CSS custom properties |
+| `css/numanx.css` | Base styles and components |
+| `index.html` | Live showcase of every token and component |
+
+## Use it
+
+```html
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/numanx.css">
+```
+
+## Colours
+
+| Token | Hex | Use |
+| --- | --- | --- |
+| `--sign` | `#ffc414` | Brand ground, tags, offset shadow |
+| `--ink` | `#111111` | Text, strong borders |
+| `--muted` | `#5c5c5c` | Secondary text |
+| `--line` | `#ececea` | Hairlines, card borders |
+| `--soft` | `#fafaf8` | Alternate bands |
+| `--wa` / `--waD` | `#1faa59` / `#178a47` | WhatsApp action only |
+| `--red` | `#e5372b` | Focus ring |
+
+## Type
+
+- **Archivo** 900 / 800 / 700 for display, headings, buttons
+- **Inter** 400–600 for body text
+- **Noto Nastaliq Urdu** 600 for Urdu lines
+
+## Components
+
+`.btn.wa`, `.btn.ghost`, `.tag`, `.pill`, `.card`, `.card.top` (yellow offset shadow), `.price`, `.steps/.step`, `.board`, `.form`, `details/summary` FAQ, `.trust`, `.brand`, `.band`, `.in`.
+
+## Preview
+
+Open `index.html` in a browser. No build step. Deploys as-is to Cloudflare Pages (output directory `/`).
