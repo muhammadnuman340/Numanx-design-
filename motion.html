@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NumanX Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/numanx.css">
+<link rel="stylesheet" href="css/motion.css">
+<script src="js/motion.js" defer></script>
+<style>
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:24px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:24px}
+.fill{min-height:260px}
+.food{background:radial-gradient(circle at 30% 30%,#ffd447,#e5372b 70%)}
+.room{background:linear-gradient(140deg,#1b1b1b,#5c5c5c)}
+.skinA{background:linear-gradient(135deg,#c9a28a,#b07f66)}
+.skinB{background:linear-gradient(135deg,#f3d6c4,#e9bfa6)}
+.thumb{height:150px;overflow:hidden;border-radius:12px 12px 0 0}
+.thumb div{height:100%}
+.mcard{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:var(--bg)}
+.mcard div.t{padding:14px 16px}
+.mcard p{color:var(--muted);font-size:15px}
+.menu-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.menu-row b{font-family:var(--font-display)}
+.k{font-size:13px;color:var(--muted);margin-top:8px}
+nav.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <nav class="top"><a class="brand" href="index.html"><i>N</i>NumanX Motion</a><a class="sweep" href="index.html">← Design system</a></nav>
+  <h1 class="kinetic" style="margin-top:32px"><span class="line"><span>Motion that helps</span></span><span class="line"><span>people book faster.</span></span></h1>
+  <p class="lead" style="margin-top:16px">Orientation, feedback and atmosphere. Never a delay between a guest and the menu, or a patient and the booking button.</p>
+  <div class="row" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+    <a class="btn wa magnetic" href="#">Reserve a table</a>
+    <a class="btn ghost" href="#">See the menu</a>
+  </div>
+  <p class="k">Kinetic headline · tactile + magnetic button (mouse only)</p>
+</div></header>
+
+<section class="band soft"><div class="in">
+  <h2 class="reveal">Scroll reveal, staggered</h2>
+  <div class="g3">
+    <div class="mcard lift reveal"><div class="thumb"><div class="zoom food"></div></div><div class="t"><h3>Chicken karahi</h3><p>Hover-lift card with 1.03× image zoom.</p></div></div>
+    <div class="mcard lift reveal"><div class="thumb"><div class="zoom room"></div></div><div class="t"><h3>Private dining</h3><p>Each card arrives 70ms after the last.</p></div></div>
+    <div class="mcard lift reveal"><div class="thumb"><div class="zoom skinB"></div></div><div class="t"><h3>Skin consultation</h3><p>Runs once, then stays put.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in g2">
+  <div>
+    <h2>Masked image reveal</h2>
+    <p class="lead">The frame opens while the photo settles from 1.08 to 1. Use for 2–3 key photos only.</p>
+  </div>
+  <div class="mask" style="height:300px"><div class="fill food"></div></div>
+</div></section>
+
+<section class="band soft"><div class="in g2">
+  <div>
+    <h2>Menu tabs</h2>
+    <p class="lead">Sliding yellow underline and a 200ms fade. Prices never animate. Arrow keys switch tabs.</p>
+  </div>
+  <div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Dinner</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Drinks</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">Dessert</button>
+      <span class="bar"></span>
+    </div>
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><div class="menu-row"><b>Mutton sajji</b><span>Rs 2,400</span></div><div class="menu-row"><b>Chicken karahi</b><span>Rs 1,800</span></div></div>
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="menu-row"><b>Kashmiri chai</b><span>Rs 250</span></div><div class="menu-row"><b>Mint lemonade</b><span>Rs 300</span></div></div>
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="menu-row"><b>Kheer</b><span>Rs 350</span></div><div class="menu-row"><b>Gulab jamun</b><span>Rs 300</span></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in g2">
+  <div>
+    <h2>Before / after</h2>
+    <p class="lead">Drag, tap, or focus the handle and use ← →. Shift moves 10%. For skin, dental and renovation results.</p>
+  </div>
+  <div class="ba-scrub">
+    <div class="before skinA"></div>
+    <div class="after skinB"></div>
+    <span class="lbl l">Before</span><span class="lbl r">After</span>
+    <button class="handle" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button>
+  </div>
+</div></section>
+
+<section class="band soft"><div class="in g2">
+  <div>
+    <h2>Accordion</h2>
+    <p class="lead">Opens to any height with a grid 0fr → 1fr transition. For allergens, FAQs and preparation steps.</p>
+  </div>
+  <div>
+    <div class="acc-item"><button class="acc-head">Do you have halal and vegetarian dishes?</button><div class="acc-body"><div class="acc-inner"><p>Every dish is halal. Vegetarian items carry a green leaf on the menu.</p></div></div></div>
+    <div class="acc-item"><button class="acc-head">What should I bring to my first visit?</button><div class="acc-body"><div class="acc-inner"><p>Your CNIC, any old reports or prescriptions, and a list of medicines you take. Arrive ten minutes early.</p></div></div></div>
+    <div class="acc-item"><button class="acc-head">Can I book on WhatsApp?</button><div class="acc-body"><div class="acc-inner"><p>Yes. Tap the green button and send your name and preferred time.</p></div></div></div>
+  </div>
+</div></section>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="in" style="display:flex;gap:22px;flex-wrap:wrap">
+  <a class="sweep" href="#">Hours</a><a class="sweep" href="#">Location</a><a class="sweep" href="#">Private dining</a>
+  <span class="small">Footer links: underline sweep. No scroll effects at the bottom of the page.</span>
+</div></footer>
+</body>
+</html>

@@ -14,6 +14,9 @@ The design system behind NumanX Studio pages: colours, type, and ready-made comp
 | `css/tokens.css` | The same tokens as CSS custom properties |
 | `css/numanx.css` | Base styles and components |
 | `index.html` | Live showcase of every token and component |
+| `css/motion.css` + `js/motion.js` | Motion layer: reveals, masked images, tabs, accordion, before/after, magnetic CTA |
+| `motion.html` | Live demo of every motion pattern |
+| `docs/motion.md` | Motion guide: timings, page blueprints for restaurants and clinics, pricing tiers |
 
 ## Use it
 
@@ -44,6 +47,10 @@ The design system behind NumanX Studio pages: colours, type, and ready-made comp
 ## Components
 
 `.btn.wa`, `.btn.ghost`, `.tag`, `.pill`, `.card`, `.card.top` (yellow offset shadow), `.price`, `.steps/.step`, `.board`, `.form`, `details/summary` FAQ, `.trust`, `.brand`, `.band`, `.in`.
+
+## Motion
+
+See [docs/motion.md](docs/motion.md) and open `motion.html`. Motion never delays the menu or the booking button, and switches off for people who turn on reduced motion.
 
 ## Preview
 
