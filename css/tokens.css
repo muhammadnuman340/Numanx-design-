@@ -3,7 +3,7 @@
   color-scheme:light;
   --sign:#ffc414; --signInk:#111;
   --bg:#fff; --ink:#111; --muted:#5c5c5c; --line:#ececea; --soft:#fafaf8;
-  --wa:#1faa59; --waD:#178a47; --red:#e5372b;
+  --wa:#157a3f; --waD:#106233; /* v1.1: was #1faa59 (3.0:1 with white text, failed AA) */ --red:#e5372b;
   --font-display:Archivo,Inter,sans-serif;
   --font-text:Inter,system-ui,sans-serif;
   --font-urdu:"Noto Nastaliq Urdu",serif;
@@ -11,4 +11,11 @@
   --shadow-sign:8px 8px 0 var(--sign);
   --shadow-float:0 18px 36px -20px rgba(0,0,0,.35);
   --max:1180px; --gutter:max(5vw,16px); --band:clamp(36px,5vw,76px);
+  /* v1.1 refinements: additive, existing values unchanged */
+  --signD:#e6a800;            /* deeper yellow: borders and hover on yellow */
+  --surface:#fff;             /* cards, forms, bars sitting on a band */
+  --deep:var(--ink); --onDeep:#fff;   /* dark bands */
+  --fs-poster:clamp(48px,9vw,128px);  /* one signboard-size line per page */
+  --track-tight:-.035em;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:72px;
 }

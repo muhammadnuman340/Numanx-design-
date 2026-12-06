@@ -1,0 +1,151 @@
+/* NumanX sections: ready-made page parts for the 8 site slots.
+   Load after numanx.css and motion.css, with js/sections.js.
+   Tiers as elsewhere: [T1] Essential [T2] Brand-led [T3] Signature. */
+
+/* Two-column helper used across sections */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,4vw,48px);align-items:center}
+
+/* ============ NAVIGATION ============ */
+.nx-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--gutter);color:var(--ink)}
+.nx-nav .links{display:flex;gap:22px;align-items:center}
+.nx-nav .links a{text-decoration:none;font:600 15px var(--font-text)}
+.nx-nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+.nav-burger{all:unset;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid currentColor;font:700 14px var(--font-text);display:none;align-items:center}
+.nav-burger:focus-visible,.nx-nav a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (max-width:819px){.nx-nav .links,.nx-nav .hide-sm{display:none}.nav-burger{display:inline-flex}}
+
+/* [T2] Smart sticky bar: hides while scrolling down, returns on the way up */
+.nav-bar{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line);transition:transform var(--t-ui) var(--ease-out)}
+.nav-bar.away{transform:translateY(-100%)}
+
+/* [T2] Floating glass pill */
+.nav-pill{position:fixed;top:12px;left:50%;translate:-50% 0;width:min(980px,calc(100% - 24px));z-index:40;border-radius:999px;padding:8px 8px 8px 20px;background:color-mix(in srgb,var(--surface) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:var(--shadow-float)}
+.nav-pill-space{height:76px}
+
+/* [T1] Centred logo, links either side */
+.nav-center{display:grid;grid-template-columns:1fr auto 1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.nav-center .links:last-child{justify-content:flex-end}
+@media (max-width:819px){.nav-center{display:flex}}
+
+/* [T1] Mobile action bar: Call, WhatsApp, Directions pinned to the bottom of phones */
+.action-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+.action-bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:12px;text-decoration:none;font:700 13px var(--font-text);color:var(--ink);border:1.5px solid var(--line)}
+.action-bar a.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.action-bar svg{width:20px;height:20px}
+@media (max-width:719px){.action-bar{display:grid}body:has(.action-bar){padding-bottom:78px}}
+
+/* ============ HEROES ============ */
+/* [T1] Static split hero: facts first, nothing moves. Default for medical clinics */
+.hero-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero-split .facts{display:grid;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.hero-split .facts li{display:flex;gap:10px;align-items:baseline;font-weight:600}
+.hero-split .facts b{min-width:84px;font:700 13px var(--font-text);color:var(--muted)}
+.hero-split .pic{aspect-ratio:4/3;border-radius:var(--r-panel);overflow:hidden}
+@media (max-width:719px){.hero-split{grid-template-columns:minmax(0,1fr)}}
+
+/* [T2] Mosaic hero: a collage of tiles that arrive one by one */
+.hero-mosaic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,clamp(70px,9vw,120px));gap:10px}
+.mosaic>*{border-radius:var(--r-card);overflow:hidden}
+.mosaic>:nth-child(1){grid-column:1/3;grid-row:1/3}
+.mosaic>:nth-child(2){grid-column:3;grid-row:1/2}
+.mosaic>:nth-child(3){grid-column:3;grid-row:2/4}
+.mosaic>:nth-child(4){grid-column:1/3;grid-row:3}
+@media (max-width:719px){.hero-mosaic{grid-template-columns:minmax(0,1fr)}}
+
+/* Photo hero (uses .kenburns from motion.css) */
+.hero-photo{position:relative;min-height:min(78vh,620px);display:flex;align-items:flex-end;overflow:hidden;color:#fff;padding:0 var(--gutter)}
+.hero-photo>.bg{position:absolute;inset:0}
+.hero-photo>.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.65))}
+.hero-photo .in{position:relative;width:100%;padding-bottom:clamp(36px,6vw,72px)}
+.hero-photo h1,.hero-photo p{color:#fff}
+
+/* ============ MENU & SERVICES ============ */
+/* [T1] Menu board: names, dotted leaders, prices. Prices never animate */
+.menu-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 40px}
+.mb-item{padding:14px 0;border-bottom:1px solid var(--line)}
+.mb-row{display:flex;align-items:baseline;gap:8px;font:700 18px var(--font-display)}
+.mb-row::after{content:"";order:1;flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.mb-row .p{order:2;font:700 16px var(--font-text);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mb-item p{color:var(--muted);font-size:15px;margin-top:2px}
+
+/* [T2] Filter grid: chips filter the cards */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{all:unset;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font:600 14px var(--font-text);display:inline-flex;align-items:center;color:var(--ink);background:var(--surface)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.filter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+.filter-grid>[hidden]{display:none}
+.filter-grid>.pop{animation:nx-pop 320ms var(--ease-out)}
+@keyframes nx-pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+
+/* Shared card for menus, services and galleries */
+.s-card{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:var(--surface)}
+.s-card .ph{height:150px}
+.s-card .t{padding:14px 16px}
+.s-card h3{font-size:18px}
+.s-card p{color:var(--muted);font-size:15px;margin-top:4px}
+.s-card .p{font-weight:700;margin-top:8px;font-variant-numeric:tabular-nums}
+
+/* ============ PROOF ============ */
+/* [T2] Big quote with a stats strip */
+.quote-hero blockquote{margin:0;font:700 clamp(26px,3.6vw,44px)/1.2 var(--font-display);letter-spacing:-.01em;max-width:30ch;text-wrap:balance}
+.quote-hero blockquote::before{content:"\201C";display:block;font-size:2.2em;line-height:.6;color:var(--sign)}
+.quote-hero cite{display:block;margin-top:14px;font:600 15px var(--font-text);font-style:normal;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:14px;margin-top:28px}
+.stats>div{border-top:3px solid var(--sign);padding-top:10px}
+.stats b{display:block;font:900 clamp(30px,4vw,44px)/1 var(--font-display)}
+.stats span{color:var(--muted);font-size:14px}
+
+/* ============ GALLERY ============ */
+/* [T2] Masonry gallery with a lightbox */
+.masonry{columns:3 220px;column-gap:12px}
+.m-tile{all:unset;box-sizing:border-box;display:block;width:100%;margin:0 0 12px;break-inside:avoid;border-radius:var(--r-card);overflow:hidden;cursor:zoom-in;position:relative}
+.m-tile:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.m-tile>*{display:block;width:100%;transition:transform 600ms var(--ease-out)}
+@media (hover:hover){.m-tile:hover>*{transform:scale(1.03)}}
+dialog.lightbox{border:0;padding:0;background:transparent;max-width:none;width:min(92vw,1100px,calc(76vh * 1.5));overflow:visible}
+dialog.lightbox::backdrop{background:rgb(0 0 0 / .82)}
+.lb-media{border-radius:var(--r-panel);overflow:hidden;aspect-ratio:3/2;animation:nx-pop 280ms var(--ease-out)}
+.lb-media>*{width:100%;height:100%;object-fit:cover;display:block}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;color:#fff;font-weight:600}
+.lb-bar button{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:inline-grid;place-items:center;border-radius:50%;border:2px solid #fff;color:#fff;font-weight:900}
+.lb-bar button:focus-visible{outline:3px solid #ffd85a;outline-offset:2px}
+
+/* ============ BOOKING ============ */
+/* [T2] Step-by-step booking with a progress bar */
+.stepper{max-width:560px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-panel);padding:clamp(18px,3vw,28px)}
+.st-progress{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:18px}
+.st-progress i{display:block;height:100%;background:var(--sign);transform-origin:0 50%;transform:scaleX(var(--p,.33));transition:transform var(--t-ui) var(--ease-out)}
+.st-step{border:0;margin:0;padding:0;display:grid;gap:12px}
+.st-step[hidden]{display:none}
+.st-step legend{font:800 20px var(--font-display);padding:0;margin-bottom:6px}
+.st-step:not([hidden]){animation:nx-pop 300ms var(--ease-out)}
+.st-step label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.st-step input,.st-step select{font:16px var(--font-text);min-height:46px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.st-step input:focus-visible,.st-step select:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.st-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.st-count{font-size:13px;color:var(--muted);margin-bottom:6px}
+
+/* [T2] Slot picker: pick a day and a time, then book on WhatsApp */
+.slots{display:grid;gap:16px;max-width:640px}
+.slots .row{display:flex;flex-wrap:wrap;gap:8px}
+.slot{all:unset;cursor:pointer;min-width:64px;min-height:48px;padding:6px 12px;box-sizing:border-box;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);text-align:center;font:600 14px/1.25 var(--font-text);transition:background-color var(--t-press),border-color var(--t-press)}
+.slot small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.slot[aria-pressed=true]{background:var(--sign);border-color:var(--sign);color:var(--signInk)}
+.slot[aria-pressed=true] small{color:inherit;opacity:.85}
+.slot:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.slot:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.slots .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+
+/* ============ TEXT ============ */
+/* [T2] Scroll fill: words light up one by one as the paragraph scrolls past */
+.scroll-words{font:700 clamp(24px,3.4vw,40px)/1.3 var(--font-display);letter-spacing:-.01em;max-width:28ch}
+.scroll-words .sw{opacity:.18;transition:opacity 200ms linear}
+.scroll-words .sw.on{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  .nav-bar.away{transform:none}
+  .scroll-words .sw{opacity:1}
+  .filter-grid>.pop,.st-step:not([hidden]),.lb-media{animation:none}
+}
