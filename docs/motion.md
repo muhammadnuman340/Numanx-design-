@@ -1,6 +1,6 @@
 # NumanX Motion Guide
 
-How NumanX pages move, for restaurants and clinics. Based on the *Master Web Animation Handbook: Restaurants & Clinics*, set in NumanX colours.
+How NumanX pages move, for restaurants and clinics. Based on the *Master Web Animation Handbook: Restaurants & Clinics* ([PDF](reference/master-web-animation-handbook.pdf)), set in NumanX colours.
 
 **Core rule:** motion serves orientation, feedback and atmosphere. It never stands between a guest and the menu, or a patient and the booking button. Animate only `transform` and `opacity` (plus `clip-path` and grid rows where noted), and always honour `prefers-reduced-motion`.
 
@@ -42,8 +42,43 @@ The `no-js` class keeps content visible if the script fails to load.
 | `.lift` + `.zoom` | Card rises 4px, image zooms 1.03× | Treatment and dish cards | Mouse only |
 | `.sweep` | Underline grows on hover | Footer and nav links | – |
 | `.kenburns` | Slow 1 → 1.05 zoom over 8s | Restaurant hero photo | Buttons stay clickable from the start |
+| `.parallax` in `.parallax-wrap` | Photo drifts at 0.85× scroll speed | Restaurant hero, story breaks | Max 40px; off on touch screens |
+| `.quickbar` | Booking bar overlapping the bottom of the hero | Date / time / guests, or clinic day / doctor | Static: usable from the first paint |
+| `.path-steps` | Curved line draws through numbered steps | First-visit roadmap, tasting journey | Vertical line on phones; runs once |
+| `.band.dark` | Dark band between light ones | The signature dish or main service | One per page |
+| `.fan` | Tilted cards straighten and spread on hover | Specials deck, treatment lookbook | Mouse and wide screens; plain grid on phones |
+| `.float` (+ `.tilt`) | Slow 6px bob | Review and registration badges | Decoration only; never prices, phones, timings |
+| `.bars` / `.donut` | Bars grow, ring fills | Wait times, satisfaction, success rates | Numbers stay static; give the chart an `aria-label` |
+| `dialog.drawer` | Panel slides in from the right | Booking form | Native dialog: Esc and outside tap close it, focus stays inside |
 
 Live demo: open `motion.html`.
+
+### Markup for the newer patterns
+
+```html
+<!-- Parallax hero + booking bar -->
+<section class="parallax-wrap"><img class="parallax" src="hero.jpg" alt=""> …headline…</section>
+<form class="quickbar">…labels, inputs, <button class="btn wa">…</form>
+
+<!-- Path-draw steps (4 steps) -->
+<div class="path-steps">
+  <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+    <path class="draw" pathLength="1" d="M125,60 C250,0 250,0 375,60 S500,120 625,60 S750,0 875,60"/>
+  </svg>
+  <ol><li><h3>…</h3><p>…</p></li> …4 items…</ol>
+</div>
+
+<!-- Charts: --v is a percentage -->
+<div class="bars" role="img" aria-label="…"><div><div class="track"><span class="b" style="--v:80"></span></div>Mon</div>…</div>
+<div class="donut" style="--v:92" role="img" aria-label="92% …">
+  <svg viewBox="0 0 42 42" aria-hidden="true"><circle class="track" cx="21" cy="21" r="15.9" pathLength="100"/><circle class="val" cx="21" cy="21" r="15.9" pathLength="100"/></svg>
+  <b aria-hidden="true">92%</b>
+</div>
+
+<!-- Drawer -->
+<button class="btn wa" data-drawer="book">Book appointment</button>
+<dialog class="drawer" id="book" aria-labelledby="book-title">… <button class="drawer-close" data-close aria-label="Close">✕</button> …</dialog>
+```
 
 ## Page blueprints
 
@@ -77,6 +112,28 @@ Live demo: open `motion.html`.
 
 For medical clinics, sell Tier 1 and a little Tier 2 as clarity and accessibility. For restaurants and cosmetic studios, sell Tier 2 and 3 as atmosphere and more bookings.
 
+## Reference gallery
+
+Handbook section 05 lists 14 sites as visual anchors for client calls. This is what each one means for NumanX work.
+
+| Reference | Idea to take | NumanX class | Tier |
+| --- | --- | --- | --- |
+| Artisan Chocolate Lab | Line drawing through numbered craft steps | `.path-steps` | 2 |
+| Specialty Coffee Roastery | Light and dark bands, icon trust strip | `.band.dark` + `.trust` | 1–2 |
+| Roamora | Booking bar overlapping the hero | `.quickbar` | 1–2 |
+| SEO Results / Mobile grid | Tilted floating proof cards | `.float` + `.tilt` | 2 |
+| Human Expression | Fanned cards that straighten on hover | `.fan` | 2 |
+| 10 Chart Animations | Bar grow, donut fill | `.bars`, `.donut` | 1–2 |
+| Dreams | Dish hero with Menu + Book buttons, hours switcher | Build from `.tabs` + `.btn`; orbiting ingredients not built | 2 |
+| Archistry | Floating pill navbar, calm fade-in | Not built: glass effect clashes with the signboard look | 2 |
+| Flash | Phone mockup over split text, bobbing badges | `.float` on badges; mockup is per project | 2 |
+| YŪGEN | Drifting particles (steam, petals) over the hero | Not built | 2–3 |
+| BBC Earth | Subject cut out in front of huge type, 3-layer parallax | Not built: needs a cut-out photo per client | 3 |
+| MODUS | Building roofline crossing huge type | Not built: same, per project | 3 |
+| Unfold Developments | Map pins, paper-fold transitions | Not built | 3 |
+
+Tier 3 pieces are custom per client. Quote them separately; don't add them to the shared layer.
+
 ## Checklist before delivery
 
 - [ ] Main button and phone number visible and clickable within the first second
@@ -84,3 +141,5 @@ For medical clinics, sell Tier 1 and a little Tier 2 as clarity and accessibilit
 - [ ] Test on a mid-range Android phone: scrolling stays smooth
 - [ ] Every interactive piece works with Tab and arrow keys
 - [ ] No animation on prices, phone numbers or timings
+- [ ] Booking bar and drawer work with the keyboard; Esc closes the drawer
+- [ ] No sideways scroll on a 360px-wide phone

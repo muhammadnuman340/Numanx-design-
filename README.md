@@ -14,9 +14,10 @@ The design system behind NumanX Studio pages: colours, type, and ready-made comp
 | `css/tokens.css` | The same tokens as CSS custom properties |
 | `css/numanx.css` | Base styles and components |
 | `index.html` | Live showcase of every token and component |
-| `css/motion.css` + `js/motion.js` | Motion layer: reveals, masked images, tabs, accordion, before/after, magnetic CTA |
+| `css/motion.css` + `js/motion.js` | Motion layer: reveals, masked images, tabs, accordion, before/after, magnetic CTA, parallax, booking bar, path-draw steps, card fan, floating badges, chart motion, booking drawer |
 | `motion.html` | Live demo of every motion pattern |
-| `docs/motion.md` | Motion guide: timings, page blueprints for restaurants and clinics, pricing tiers |
+| `docs/motion.md` | Motion guide: timings, page blueprints for restaurants and clinics, pricing tiers, reference gallery |
+| `docs/reference/master-web-animation-handbook.pdf` | Source handbook the motion layer is based on |
 
 ## Use it
 

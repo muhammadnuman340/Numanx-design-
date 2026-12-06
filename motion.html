@@ -27,6 +27,17 @@
 .menu-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .menu-row b{font-family:var(--font-display)}
 .k{font-size:13px;color:var(--muted);margin-top:8px}
+.hero-photo{min-height:360px;display:flex;align-items:flex-end;color:#fff;padding:0 var(--gutter)}
+.hero-photo .parallax{background:radial-gradient(circle at 25% 35%,#ffd447 0,#e5372b 45%,#3a0f0b 100%)}
+.hero-photo .in{position:relative;width:100%;padding-bottom:84px}
+.hero-photo h2{color:#fff;font-size:clamp(32px,5vw,56px)}
+.proof{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.proof .badge{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 16px;font:800 15px var(--font-display);box-shadow:var(--shadow-float)}
+.proof .badge small{display:block;font:500 13px var(--font-text);color:var(--muted)}
+.fan .fill{height:150px;min-height:0}
+.fan p{padding:10px 12px;font:700 15px var(--font-display)}
+.charts{display:flex;flex-wrap:wrap;gap:28px;align-items:end;margin-top:24px}
+.charts .bars{flex:1;min-width:260px}
 nav.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 </style>
 </head>
@@ -41,6 +52,17 @@ nav.top{display:flex;justify-content:space-between;align-items:center;gap:12px;f
   </div>
   <p class="k">Kinetic headline · tactile + magnetic button (mouse only)</p>
 </div></header>
+
+<section class="parallax-wrap hero-photo" aria-label="Restaurant hero">
+  <div class="parallax" aria-hidden="true"></div>
+  <div class="in"><h2>Sajji night, every Friday.</h2><p class="k" style="color:#f1f1f1">Parallax photo (mouse only, max 40px) · booking bar overlaps the hero and works from the first paint</p></div>
+</section>
+<form class="quickbar" onsubmit="return false" aria-label="Quick table booking">
+  <label>Date<input type="date"></label>
+  <label>Time<select><option>7:00 pm</option><option>8:00 pm</option><option>9:00 pm</option></select></label>
+  <label>Guests<select><option>2</option><option>4</option><option>6</option><option>8+</option></select></label>
+  <button class="btn wa" type="submit">Reserve on WhatsApp</button>
+</form>
 
 <section class="band soft"><div class="in">
   <h2 class="reveal">Scroll reveal, staggered</h2>
@@ -101,6 +123,84 @@ nav.top{display:flex;justify-content:space-between;align-items:center;gap:12px;f
     <div class="acc-item"><button class="acc-head">Can I book on WhatsApp?</button><div class="acc-body"><div class="acc-inner"><p>Yes. Tap the green button and send your name and preferred time.</p></div></div></div>
   </div>
 </div></section>
+
+<section class="band"><div class="in">
+  <h2 class="reveal">Path-draw steps</h2>
+  <p class="lead reveal">A line draws through the steps as they scroll in. For a first-visit roadmap or a tasting journey. Turns into a vertical line on phones.</p>
+  <div class="path-steps" style="margin-top:28px">
+    <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M125,60 C250,0 250,0 375,60 S500,120 625,60 S750,0 875,60"/></svg>
+    <ol>
+      <li><h3>Message us</h3><p>Send your name and problem on WhatsApp.</p></li>
+      <li><h3>Get a time</h3><p>We reply with a slot the same day.</p></li>
+      <li><h3>Consultation</h3><p>Twenty minutes with the doctor.</p></li>
+      <li><h3>Follow-up</h3><p>Report and plan sent to your phone.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band dark"><div class="in g2">
+  <div>
+    <span class="tag">Signature</span>
+    <h2 style="margin-top:12px">Dark band for the one thing you are known for</h2>
+    <p class="lead" style="margin-top:12px">Alternate light and dark bands. One dark band per page, around the signature dish or main service.</p>
+    <div class="trust" style="margin-top:18px"><span>Halal</span><span>Open till 1 am</span><span>Free parking</span><span>Family hall</span></div>
+  </div>
+  <div class="mask" style="height:260px"><div class="fill food"></div></div>
+</div></section>
+
+<section class="band soft"><div class="in g2">
+  <div>
+    <h2>Tilted card fan</h2>
+    <p class="lead">Cards sit fanned and straighten when the mouse arrives. On phones they are a plain grid. For a seasonal specials deck or a treatment lookbook.</p>
+  </div>
+  <div class="fan">
+    <div><div class="fill food"></div><p>Mutton sajji</p></div>
+    <div><div class="fill room"></div><p>Family hall</p></div>
+    <div><div class="fill skinB"></div><p>Kheer</p></div>
+    <div><div class="fill skinA"></div><p>Chai corner</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2 class="reveal">Proof that moves a little</h2>
+  <p class="lead reveal">Floating badges bob 6px. Bars grow and the donut fills once on scroll. The numbers themselves never animate.</p>
+  <div class="proof">
+    <div class="badge float tilt">4.8 ★ on Google<small>1,200 reviews</small></div>
+    <div class="badge float tilt r">PMDC registered<small>Dr. Ayesha Khan</small></div>
+  </div>
+  <div class="charts">
+    <div class="bars" role="img" aria-label="Average wait in minutes, Monday to Saturday: 14, 12, 9, 11, 8, 16">
+      <div><div class="track"><span class="b" style="--v:88"></span></div>Mon</div>
+      <div><div class="track"><span class="b" style="--v:75"></span></div>Tue</div>
+      <div><div class="track"><span class="b hi" style="--v:56"></span></div>Wed</div>
+      <div><div class="track"><span class="b" style="--v:69"></span></div>Thu</div>
+      <div><div class="track"><span class="b hi" style="--v:50"></span></div>Fri</div>
+      <div><div class="track"><span class="b" style="--v:100"></span></div>Sat</div>
+    </div>
+    <div class="donut" style="--v:92" role="img" aria-label="92 percent of patients seen within 15 minutes">
+      <svg viewBox="0 0 42 42" aria-hidden="true"><circle class="track" cx="21" cy="21" r="15.9" pathLength="100"/><circle class="val" cx="21" cy="21" r="15.9" pathLength="100"/></svg>
+      <b aria-hidden="true">92%</b>
+    </div>
+  </div>
+</div></section>
+
+<section class="band soft"><div class="in g2">
+  <div>
+    <h2>Booking drawer</h2>
+    <p class="lead">Slides in from the right on a native dialog: Esc, the ✕ or a tap outside closes it, and focus stays inside while open.</p>
+  </div>
+  <div><button class="btn wa magnetic" data-drawer="book">Book appointment</button></div>
+</div></section>
+
+<dialog class="drawer" id="book" aria-labelledby="book-title">
+  <div class="drawer-head"><h2 id="book-title" style="font-size:26px">Book appointment</h2><button class="drawer-close" data-close aria-label="Close">✕</button></div>
+  <form class="form" onsubmit="return false">
+    <label>Name<input autocomplete="name"></label>
+    <label>Phone<input type="tel" autocomplete="tel"></label>
+    <label>Day<select><option>Monday</option><option>Tuesday</option><option>Wednesday</option></select></label>
+    <button class="btn wa" type="submit">Send on WhatsApp</button>
+  </form>
+</dialog>
 
 <footer class="band" style="border-top:1px solid var(--line)"><div class="in" style="display:flex;gap:22px;flex-wrap:wrap">
   <a class="sweep" href="#">Hours</a><a class="sweep" href="#">Location</a><a class="sweep" href="#">Private dining</a>

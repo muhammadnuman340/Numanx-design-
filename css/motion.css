@@ -83,9 +83,102 @@
 .kenburns{animation:nx-kb 8s ease-out forwards}
 @keyframes nx-kb{from{transform:scale(1)}to{transform:scale(1.05)}}
 
+/* ---- Gallery patterns (handbook section 05) ---- */
+
+/* 12. Quick booking bar: overlaps the bottom of the hero. Static on purpose,
+   so the booking fields are usable from the first paint. */
+.quickbar{position:relative;z-index:2;margin:-48px auto 0;max-width:min(940px,calc(100% - 2 * var(--gutter)));display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;align-items:end;background:#fff;border:2px solid var(--ink);border-radius:var(--r-panel);padding:14px;box-shadow:var(--shadow-sign)}
+.quickbar label{display:grid;gap:4px;font:600 13px var(--font-text);color:var(--muted)}
+.quickbar input,.quickbar select{font:16px var(--font-text);color:var(--ink);min-height:46px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;width:100%;box-sizing:border-box}
+.quickbar input:focus-visible,.quickbar select:focus-visible{outline:3px solid #ffd85a;border-color:var(--ink)}
+.quickbar .btn{width:100%}
+
+/* 13. Path-draw steps: a curved line draws through numbered steps on scroll */
+.path-steps{position:relative}
+.path-steps svg{position:absolute;left:0;top:0;width:100%;height:120px;overflow:visible;pointer-events:none}
+.path-steps .draw{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease-out)}
+.path-steps.is-visible .draw{stroke-dashoffset:0}
+.path-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:ps;position:relative}
+.path-steps li{text-align:center;padding:0 10px;opacity:0;transform:translateY(12px);transition:opacity 450ms ease-out,transform 450ms var(--ease-out);transition-delay:calc(var(--n,0) * 280ms + 200ms)}
+.path-steps li::before{counter-increment:ps;content:counter(ps);display:grid;place-items:center;width:52px;height:52px;margin:34px auto 34px;border-radius:50%;background:var(--ink);color:var(--sign);font:900 22px var(--font-display);box-shadow:0 0 0 6px var(--bg)}
+.path-steps li p{color:var(--muted);font-size:15px;margin-top:4px}
+.path-steps.is-visible li,.no-js .path-steps li{opacity:1;transform:none}
+.no-js .path-steps .draw{stroke-dashoffset:0}
+@media (max-width:719px){
+  .path-steps svg{display:none}
+  .path-steps ol{grid-template-columns:1fr;gap:18px;border-left:3px solid var(--ink);margin-left:25px}
+  .path-steps li{text-align:left;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;margin-left:-28px;padding:0}
+  .path-steps li::before{margin:0;grid-row:span 2}
+}
+
+/* 14. Dark band: alternate with light bands to give a signature item contrast */
+.band.dark{background:var(--ink);color:#fff}
+.band.dark .lead,.band.dark p{color:#d4d4d4}
+.band.dark .trust{color:#e8e8e8}
+.band.dark .btn.ghost{color:#fff;border-color:#fff}
+
+/* 15. Tilted card fan: cards straighten and spread on hover (mouse, wide screens) */
+.fan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fan>*{border-radius:var(--r-card);overflow:hidden;background:var(--bg);border:2px solid var(--ink)}
+@media (hover:hover) and (min-width:720px){
+  .fan{display:flex;justify-content:center;padding:28px 0 12px}
+  .fan>*{flex:none;width:min(170px,30%);margin:0 -22px;--sx:0px;--r:0deg;--y:0px;transform:translate(var(--sx),var(--y)) rotate(var(--r));transition:transform var(--t-ui) var(--ease-out),box-shadow var(--t-ui) var(--ease-out)}
+  .fan>:nth-child(1){--r:-9deg;--y:16px}
+  .fan>:nth-child(2){--r:-3deg;--y:3px}
+  .fan>:nth-child(3){--r:3deg;--y:3px}
+  .fan>:nth-child(4){--r:9deg;--y:16px}
+  .fan:hover>*{--r:0deg;--y:0px}
+  .fan:hover>:nth-child(1){--sx:-66px}
+  .fan:hover>:nth-child(2){--sx:-22px}
+  .fan:hover>:nth-child(3){--sx:22px}
+  .fan:hover>:nth-child(4){--sx:66px}
+  .fan>*:hover{--y:-10px;z-index:1;box-shadow:var(--shadow-sign)}
+}
+
+/* 16. Floating proof badges: slow 6px bob. Decoration only, never on prices or phone numbers */
+.float{animation:nx-bob 5s ease-in-out infinite alternate}
+.float:nth-child(2n){animation-delay:-2.5s}
+.tilt{rotate:-3deg}
+.tilt.r{rotate:3deg}
+@keyframes nx-bob{from{translate:0 0}to{translate:0 -6px}}
+
+/* 17. Chart motion: bars grow, donut fills, once on scroll. Numbers stay static */
+.bars{display:flex;gap:10px;align-items:flex-end}
+.bars>div{flex:1;display:grid;gap:6px;text-align:center;font-size:13px;color:var(--muted)}
+.bars .track{height:150px;display:flex;align-items:flex-end}
+.bars .b{width:100%;height:calc(var(--v,50) * 1%);background:var(--ink);border-radius:6px 6px 0 0;transform:scaleY(0);transform-origin:bottom;transition:transform 700ms var(--ease-out);transition-delay:calc(var(--n,0) * 60ms)}
+.bars .b.hi{background:var(--sign)}
+.bars.is-visible .b,.no-js .bars .b{transform:none}
+.donut{position:relative;width:150px;aspect-ratio:1;display:grid;place-items:center}
+.donut svg{position:absolute;inset:0;width:100%;height:100%}
+.donut circle{fill:none;stroke-width:5}
+.donut .track{stroke:var(--line)}
+.donut .val{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-box:fill-box;transform-origin:center;transition:stroke-dashoffset 1s var(--ease-out)}
+.donut.is-visible .val,.no-js .donut .val{stroke-dashoffset:calc(100px - var(--v,0) * 1px)}
+.donut b{font:900 28px var(--font-display);position:relative}
+
+/* 18. Subtle parallax: photo drifts at 0.85x scroll, max 40px, off on touch (JS) */
+.parallax-wrap{position:relative;overflow:hidden}
+.parallax{position:absolute;inset:-40px 0;will-change:transform}
+
+/* 19. Slide-over booking drawer (native <dialog>, JS adds .open) */
+dialog.drawer{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(420px,100%);max-width:100%;border:0;padding:24px;box-sizing:border-box;background:var(--bg);color:var(--ink);transform:translateX(100%);transition:transform var(--t-ui) var(--ease-out);overflow:auto}
+dialog.drawer.open{transform:none}
+dialog.drawer::backdrop{background:rgb(0 0 0 / .45);opacity:0;transition:opacity var(--t-ui) ease-out}
+dialog.drawer.open::backdrop{opacity:1}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.drawer-close{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font-size:24px;line-height:1}
+.drawer-close:focus-visible{outline:3px solid var(--red)}
+.drawer .form{box-shadow:none;padding:0}
+
 /* Mandatory: respect reduced motion */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
   .reveal,.mask,.mask>*{opacity:1;transform:none;clip-path:none}
   .kinetic .line>span{transform:none}
+  .path-steps .draw{stroke-dashoffset:0}
+  .path-steps li,.bars .b{opacity:1;transform:none}
+  .donut .val{stroke-dashoffset:calc(100px - var(--v,0) * 1px)}
+  .float{animation:none}
+  .parallax{transform:none!important}
 }
