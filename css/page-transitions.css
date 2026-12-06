@@ -1,0 +1,13 @@
+/* [T3] Page transitions between pages of the same site (no JS).
+   Load on every page. Chrome, Edge and Safari 18+ animate; other browsers just
+   change page normally. Give shared elements the same view-transition-name
+   on both pages (e.g. the logo) and they glide into place. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:nx-vt-out 220ms ease-in both}
+::view-transition-new(root){animation:nx-vt-in 380ms cubic-bezier(.22,1,.36,1) both}
+@keyframes nx-vt-out{to{opacity:0;transform:translateY(-12px)}}
+@keyframes nx-vt-in{from{opacity:0;transform:translateY(16px)}}
+.brand{view-transition-name:nx-brand}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}

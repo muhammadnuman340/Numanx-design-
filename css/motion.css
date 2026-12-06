@@ -62,7 +62,7 @@
 .ba-scrub .after{clip-path:inset(0 0 0 var(--pos))}
 .ba-scrub .handle{all:unset;position:absolute;top:0;bottom:0;left:var(--pos);width:44px;margin-left:-22px;cursor:ew-resize;display:grid;place-items:center}
 .ba-scrub .handle::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#fff}
-.ba-scrub .handle::after{content:"↔";position:relative;width:40px;height:40px;border-radius:50%;background:var(--sign);color:#111;display:grid;place-items:center;font-weight:900;box-shadow:var(--shadow-float)}
+.ba-scrub .handle::after{content:"↔";position:relative;width:40px;height:40px;border-radius:50%;background:var(--sign);color:var(--signInk);display:grid;place-items:center;font-weight:900;box-shadow:var(--shadow-float)}
 .ba-scrub .handle:focus-visible::after{outline:3px solid var(--red);outline-offset:3px}
 .ba-scrub .lbl{all:unset;position:absolute;top:12px;padding:4px 10px;border-radius:var(--r-sm);background:#111;color:#fff;font:700 13px var(--font-display);width:auto;height:auto;inset:auto}
 .ba-scrub .lbl.l{top:12px;left:12px}.ba-scrub .lbl.r{top:12px;right:12px}
@@ -87,9 +87,9 @@
 
 /* 12. Quick booking bar: overlaps the bottom of the hero. Static on purpose,
    so the booking fields are usable from the first paint. */
-.quickbar{position:relative;z-index:2;margin:-48px auto 0;max-width:min(940px,calc(100% - 2 * var(--gutter)));display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;align-items:end;background:#fff;border:2px solid var(--ink);border-radius:var(--r-panel);padding:14px;box-shadow:var(--shadow-sign)}
+.quickbar{position:relative;z-index:2;margin:-48px auto 0;max-width:min(940px,calc(100% - 2 * var(--gutter)));display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;align-items:end;background:var(--surface);border:2px solid var(--ink);border-radius:var(--r-panel);padding:14px;box-shadow:var(--shadow-sign)}
 .quickbar label{display:grid;gap:4px;font:600 13px var(--font-text);color:var(--muted)}
-.quickbar input,.quickbar select{font:16px var(--font-text);color:var(--ink);min-height:46px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;width:100%;box-sizing:border-box}
+.quickbar input,.quickbar select{font:16px var(--font-text);color:var(--ink);min-height:46px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);width:100%;box-sizing:border-box}
 .quickbar input:focus-visible,.quickbar select:focus-visible{outline:3px solid #ffd85a;border-color:var(--ink)}
 .quickbar .btn{width:100%}
 
@@ -112,10 +112,10 @@
 }
 
 /* 14. Dark band: alternate with light bands to give a signature item contrast */
-.band.dark{background:var(--ink);color:#fff}
+.band.dark{background:var(--deep);color:var(--onDeep)}
 .band.dark .lead,.band.dark p{color:#d4d4d4}
 .band.dark .trust{color:#e8e8e8}
-.band.dark .btn.ghost{color:#fff;border-color:#fff}
+.band.dark .btn.ghost{color:var(--onDeep);border-color:var(--onDeep)}
 
 /* 15. Tilted card fan: cards straighten and spread on hover (mouse, wide screens) */
 .fan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}

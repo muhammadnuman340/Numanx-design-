@@ -1,0 +1,45 @@
+/* NumanX themes. Load after tokens.css. Put the theme on <html data-theme="…">.
+   Default (no attribute) is the signboard look. Each theme only swaps tokens,
+   so every component and motion pattern works in all of them.
+   Fonts: add the theme's Google Font to the page (see docs/themes.md). */
+
+/* Luxe: fine dining, hotels, aesthetic studios. Night, warm gold, serif display. */
+:root[data-theme=luxe]{
+  color-scheme:dark;
+  --sign:#c9a24a; --signD:#a9852f; --signInk:#14110c;
+  --bg:#12100d; --ink:#f3ede2; --muted:#b3aa9b; --line:#2b2721; --soft:#1a1712; --surface:#1d1a14;
+  --deep:#0a0907; --onDeep:#f3ede2;
+  --red:#e8795f;
+  --font-display:"Playfair Display",Georgia,serif;
+  --r-sm:2px; --r-btn:4px; --r-card:6px; --r-panel:8px; --r-board:10px;
+  --shadow-sign:0 0 0 1px var(--sign);
+  --shadow-float:0 24px 48px -24px rgba(0,0,0,.8);
+  --track-tight:-.02em;
+  --mark:rgba(201,162,74,.38);
+}
+:root[data-theme=luxe] h1,:root[data-theme=luxe] h2,:root[data-theme=luxe] .poster{font-weight:700}
+
+/* Clinic: GP, children's, dental, labs. Calm teal, all-Inter, soft corners. */
+:root[data-theme=clinic]{
+  --sign:#0b7a84; --signD:#08616a; --signInk:#ffffff;
+  --bg:#ffffff; --ink:#0c1f29; --muted:#4a5d68; --line:#e2e9ed; --soft:#f3f7f9; --surface:#ffffff;
+  --deep:#0c1f29; --onDeep:#ffffff;
+  --red:#d6336c;
+  --font-display:Inter,system-ui,sans-serif;
+  --r-sm:8px; --r-btn:14px; --r-card:20px; --r-panel:24px; --r-board:28px;
+  --shadow-sign:0 10px 30px -12px rgba(11,122,132,.45);
+  --track-tight:-.025em;
+  --mark:#bfe5e2;
+}
+:root[data-theme=clinic] h1,:root[data-theme=clinic] .poster{font-weight:800}
+
+/* Café: cafés, bakeries, dhabas with a modern look. Tangerine on warm paper. */
+:root[data-theme=cafe]{
+  --sign:#f2662f; --signD:#d24f1b; --signInk:#1d120b;
+  --bg:#fffaf3; --ink:#2a1c13; --muted:#6c584a; --line:#eedfcd; --soft:#fbf0e2; --surface:#ffffff;
+  --deep:#2a1c13; --onDeep:#fffaf3;
+  --font-display:Fraunces,Georgia,serif;
+  --r-sm:8px; --r-btn:999px; --r-card:22px; --r-panel:26px; --r-board:32px;
+  --shadow-sign:6px 6px 0 var(--ink);
+}
+:root[data-theme=cafe] h1,:root[data-theme=cafe] h2,:root[data-theme=cafe] .poster{font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 1}
