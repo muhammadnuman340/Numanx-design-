@@ -21,6 +21,10 @@ The design system behind NumanX Studio pages: colours, type, and ready-made comp
 | `css/page-transitions.css` | Tier 3 page-to-page transitions |
 | `ultra.html` | Live demo of the Ultra pack with a theme switcher |
 | `docs/motion-ultra.md`, `docs/themes.md` | Ultra pack and theme guides |
+| `css/sections.css` + `js/sections.js` | Page sections for the 8 site slots: navs, heroes, price board, filter chips, quote, masonry + lightbox, stepper, day/time picker, scroll fill |
+| `builder.html` + `js/builder.js` | Builds any of the 49 site recipes: `builder.html#r12` |
+| `js/recipes.js`, `docs/recipes.md`, `tools/make_recipes.py` | The 49 recipes, each ≥60% different from every other, and the script that picks them |
+| `docs/sections.md` | The 8-slot system and every new section |
 | `docs/motion.md` | Motion guide: timings, page blueprints for restaurants and clinics, pricing tiers, reference gallery |
 | `docs/reference/master-web-animation-handbook.pdf` | Source handbook the motion layer is based on |
 
@@ -56,7 +60,11 @@ The design system behind NumanX Studio pages: colours, type, and ready-made comp
 
 ## Themes
 
-Signboard is the default. `luxe`, `clinic` and `cafe` swap tokens only; see [docs/themes.md](docs/themes.md).
+Signboard is the default. `luxe`, `clinic`, `cafe`, `heritage`, `fresh` and `blush` swap tokens only; see [docs/themes.md](docs/themes.md).
+
+## Site recipes
+
+49 one-page site plans built from 8 slots (theme, nav, hero, menu, proof, gallery, booking, text effect). Every pair differs in at least 5 of 8 slots. See [docs/sections.md](docs/sections.md), [docs/recipes.md](docs/recipes.md), and open `builder.html`.
 
 ## Motion
 

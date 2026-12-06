@@ -43,3 +43,40 @@
   --shadow-sign:6px 6px 0 var(--ink);
 }
 :root[data-theme=cafe] h1,:root[data-theme=cafe] h2,:root[data-theme=cafe] .poster{font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 1}
+
+/* Heritage: biryani houses, desi restaurants, caterers. Maroon with saffron offset. */
+:root[data-theme=heritage]{
+  --sign:#8c1c2c; --signD:#6e1522; --signInk:#fff8ef;
+  --bg:#fff8ef; --ink:#2b0f12; --muted:#6b4a45; --line:#ecd9c6; --soft:#f7ead9; --surface:#ffffff;
+  --deep:#2b0f12; --onDeep:#fff8ef;
+  --font-display:"DM Serif Display",Georgia,serif;
+  --r-sm:6px; --r-btn:10px; --r-card:14px; --r-panel:18px; --r-board:22px;
+  --shadow-sign:6px 6px 0 #d99a2b;
+  --mark:rgba(217,154,43,.42);
+}
+:root[data-theme=heritage] h1,:root[data-theme=heritage] h2,:root[data-theme=heritage] .poster{font-weight:400;letter-spacing:-.01em}
+
+/* Fresh: juice bars, salad and organic food. Leaf green on a pale ground. */
+:root[data-theme=fresh]{
+  --sign:#2e7d32; --signD:#256528; --signInk:#ffffff;
+  --bg:#f7fbf4; --ink:#13261a; --muted:#4b5e50; --line:#dde9d8; --soft:#edf5e8; --surface:#ffffff;
+  --deep:#13261a; --onDeep:#f7fbf4;
+  --font-display:Outfit,Inter,sans-serif;
+  --r-sm:10px; --r-btn:999px; --r-card:24px; --r-panel:28px; --r-board:32px;
+  --shadow-sign:0 14px 30px -14px rgba(46,125,50,.55);
+  --mark:#cfe8c4;
+}
+:root[data-theme=fresh] h1,:root[data-theme=fresh] .poster{font-weight:800}
+
+/* Blush: salons, beauty clinics, bridal studios. Rose on soft blush. */
+:root[data-theme=blush]{
+  --sign:#a8345a; --signD:#8a2848; --signInk:#ffffff;
+  --bg:#fff8f7; --ink:#2a1418; --muted:#6d5157; --line:#f0dfe0; --soft:#fbeeee; --surface:#ffffff;
+  --deep:#2a1418; --onDeep:#fff8f7;
+  --font-display:"Cormorant Garamond",Georgia,serif;
+  --r-sm:999px; --r-btn:999px; --r-card:20px; --r-panel:24px; --r-board:28px;
+  --shadow-sign:0 0 0 1px var(--sign);
+  --mark:#f6d3dc;
+  --track-tight:-.01em;
+}
+:root[data-theme=blush] h1,:root[data-theme=blush] h2,:root[data-theme=blush] .poster{font-weight:700}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NumanX site builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,800,100,1&family=DM+Serif+Display&family=Outfit:wght@600;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/numanx.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/motion-ultra.css">
+<link rel="stylesheet" href="css/sections.css">
+<script src="js/recipes.js"></script>
+<script>{const m=/^#r(\d+)$/.exec(location.hash),r=NX_RECIPES[(m?+m[1]:1)-1]||NX_RECIPES[0];if(r.theme!=="signboard")document.documentElement.dataset.theme=r.theme}</script>
+<script src="js/motion.js" defer></script>
+<script src="js/motion-ultra.js" defer></script>
+<script src="js/sections.js" defer></script>
+<style>
+/* Recipe switcher (tool overlay, not part of the client site) */
+.rb{position:fixed;left:12px;bottom:12px;z-index:80;display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:#111;color:#fff;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.rb a,.rb>button{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
+.rb a{min-width:44px;font-size:22px}
+.rb>button{padding:0 14px;background:#ffc414;color:#111;font-weight:800}
+.rb a:focus-visible,.rb button:focus-visible,.rb select:focus-visible{outline:3px solid #ffd85a;outline-offset:2px}
+#rb-info{position:absolute;left:0;bottom:calc(100% + 8px);width:min(320px,calc(100vw - 24px));background:#111;color:#fff;border-radius:16px;padding:14px 16px}
+#rb-info ul{list-style:none;margin:8px 0 12px;padding:0;display:grid;gap:4px;font-weight:500}
+#rb-info li span{display:inline-block;width:92px;color:#bbb}
+#rb-info label{display:grid;gap:6px;color:#bbb}
+#rb-info select{font:15px Inter,sans-serif;min-height:44px;border-radius:10px;padding:0 8px;background:#222;color:#fff;border:1px solid #444}
+@media (max-width:719px){body:has(.action-bar) .rb{bottom:88px}}
+</style>
+</head>
+<body>
+<div id="site"></div>
+<script src="js/builder.js"></script>
+</body>
+</html>

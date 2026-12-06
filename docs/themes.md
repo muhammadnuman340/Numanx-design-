@@ -1,6 +1,6 @@
 # NumanX Themes
 
-The signboard look stays the default. Three themes swap tokens only, so every component and motion pattern works in all of them. Put one on the root element:
+The signboard look stays the default. Six themes swap tokens only, so every component and motion pattern works in all of them. Put one on the root element:
 
 ```html
 <html data-theme="clinic">
@@ -14,6 +14,9 @@ The signboard look stays the default. Three themes swap tokens only, so every co
 | `luxe` | Fine dining, hotels, aesthetic studios | Gold `#c9a24a` | Night `#12100d` | Playfair Display 700 | Calm, warm, sharp corners |
 | `clinic` | GP, children's, dental, labs | Teal `#0b7a84` | White | Inter 800 | Trustworthy, soft corners, no shouting |
 | `cafe` | Cafés, bakeries, modern dhabas | Tangerine `#f2662f` | Warm paper `#fffaf3` | Fraunces 800 | Friendly, round buttons, ink offset shadow |
+| `heritage` | Biryani houses, desi restaurants, caterers | Maroon `#8c1c2c`, saffron offset `#d99a2b` | Cream `#fff8ef` | DM Serif Display | Old-city, celebratory |
+| `fresh` | Juice bars, salad, organic food | Leaf green `#2e7d32` | Pale green `#f7fbf4` | Outfit 800 | Clean, round, healthy |
+| `blush` | Salons, beauty clinics, bridal studios | Rose `#a8345a` | Blush `#fff8f7` | Cormorant Garamond 700 | Soft, elegant, pill buttons |
 
 ## Fonts to load
 
@@ -21,16 +24,19 @@ The signboard look stays the default. Three themes swap tokens only, so every co
 <!-- luxe -->  family=Playfair+Display:wght@700
 <!-- clinic --> family=Inter:wght@400;500;600;700;800
 <!-- cafe -->  family=Fraunces:opsz,wght,SOFT,WONK@9..144,800,100,1
+<!-- heritage --> family=DM+Serif+Display
+<!-- fresh -->  family=Outfit:wght@600;800
+<!-- blush -->  family=Cormorant+Garamond:wght@600;700
 ```
 
 ## Contrast (WCAG)
 
-| Pair | Signboard | Luxe | Clinic | Café |
-| --- | --- | --- | --- | --- |
-| Text on ground | 18.9 | 16.3 | 16.9 | 15.9 |
-| Muted on ground | 6.7 | 8.3 | 6.9 | 6.5 |
-| Text on accent | 11.8 | 7.9 | 5.1 | 5.9 |
-| Accent as text | 1.6, never | 7.9 | 5.1 | 3.0, large text only |
+| Pair | Signboard | Luxe | Clinic | Café | Heritage | Fresh | Blush |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Text on ground | 18.9 | 16.3 | 16.9 | 15.9 | 16.9 | 15.2 | 16.5 |
+| Muted on ground | 6.7 | 8.3 | 6.9 | 6.5 | 7.4 | 6.7 | 6.8 |
+| Text on accent | 11.8 | 7.9 | 5.1 | 5.9 | 8.6 | 5.1 | 6.4 |
+| Accent as text | 1.6, never | 7.9 | 5.1 | 3.0, large text only | 8.6 | 4.9 | 6.1 |
 
 Yellow is never a text colour on white. Where a pattern colours a word (rotating word), Signboard and Café put it on a yellow/tangerine pill instead.
 
