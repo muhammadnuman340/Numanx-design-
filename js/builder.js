@@ -4,7 +4,9 @@
 (() => {
   const R = window.NX_RECIPES, LB = window.NX_LABELS;
   const m = /^#r(\d+)$/.exec(location.hash);
-  const idx = Math.min(R.length, Math.max(1, m ? +m[1] : 1));
+  let saved = null; try { saved = sessionStorage.getItem("nx-recipe"); } catch (e) {}
+  const idx = Math.min(R.length, Math.max(1, m ? +m[1] : saved ? +saved : 1));
+  try { sessionStorage.setItem("nx-recipe", idx); } catch (e) {}
   const r = R[idx - 1];
   const root = document.documentElement;
   if (r.theme === "signboard") delete root.dataset.theme; else root.dataset.theme = r.theme;
@@ -159,5 +161,5 @@
     const t = document.getElementById(a.getAttribute("href").slice(1));
     if (t) t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
-  addEventListener("hashchange", () => { if (/^#r\d+$/.test(location.hash)) { scrollTo(0, 0); location.reload(); } });
+  addEventListener("hashchange", () => { if (/^#r\d+$/.test(location.hash)) { try { sessionStorage.setItem("nx-recipe", location.hash.slice(2)); } catch (e) {} scrollTo(0, 0); location.reload(); } });
 })();
