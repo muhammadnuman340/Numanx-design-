@@ -11,4 +11,11 @@
   --shadow-sign:8px 8px 0 var(--sign);
   --shadow-float:0 18px 36px -20px rgba(0,0,0,.35);
   --max:1180px; --gutter:max(5vw,16px); --band:clamp(36px,5vw,76px);
+  /* v1.1 refinements: additive, existing values unchanged */
+  --signD:#e6a800;            /* deeper yellow: borders and hover on yellow */
+  --surface:#fff;             /* cards, forms, bars sitting on a band */
+  --deep:var(--ink); --onDeep:#fff;   /* dark bands */
+  --fs-poster:clamp(48px,9vw,128px);  /* one signboard-size line per page */
+  --track-tight:-.035em;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:72px;
 }

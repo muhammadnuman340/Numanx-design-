@@ -10,6 +10,8 @@ h3{font-weight:700;font-size:20px}
 .lead{font-size:18px;color:var(--muted);max-width:56ch}
 .ur{font-family:var(--font-urdu);font-size:22px;line-height:2.1;direction:rtl}
 .small{font-size:13px;color:var(--muted)}
+.poster{font:900 var(--fs-poster)/.9 var(--font-display);letter-spacing:var(--track-tight);text-wrap:balance;margin:0}
+::selection{background:var(--sign);color:var(--signInk)}
 
 /* Layout */
 .band{padding:var(--band) var(--gutter)}
@@ -25,13 +27,15 @@ h3{font-weight:700;font-size:20px}
 .btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .btn.wa{background:var(--wa);color:#fff}
 .btn.wa:hover{background:var(--waD)}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.ink:hover{background:color-mix(in srgb,var(--ink) 85%,var(--bg))}
 .btn.ghost{border-color:currentColor;background:transparent}
 .btn.ghost:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
 
 /* Labels */
 .tag{display:inline-block;align-self:flex-start;background:var(--sign);color:var(--signInk);font:800 13px var(--font-display);padding:4px 10px;border-radius:var(--r-sm)}
-.pill{display:inline-block;font:700 12px var(--font-text);padding:4px 10px;border-radius:999px;background:#eee;color:#666}
-.pill.on{background:var(--sign);color:#111}
+.pill{display:inline-block;font:700 12px var(--font-text);padding:4px 10px;border-radius:999px;background:var(--line);color:var(--muted)}
+.pill.on{background:var(--sign);color:var(--signInk)}
 
 /* Cards */
 .card{border:2px solid var(--line);border-radius:var(--r-card);padding:24px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
@@ -39,7 +43,7 @@ h3{font-weight:700;font-size:20px}
 .card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .card li{padding-left:24px;position:relative}
 .card li::before{content:"✓";position:absolute;left:0;font-weight:800;color:var(--wa)}
-.price{font:900 clamp(30px,3.2vw,40px)/1 var(--font-display)}
+.price{font:900 clamp(30px,3.2vw,40px)/1 var(--font-display);font-variant-numeric:tabular-nums}
 .price small{font:600 15px var(--font-text);color:var(--muted)}
 
 /* Numbered steps */
@@ -49,10 +53,10 @@ h3{font-weight:700;font-size:20px}
 .step p{color:var(--muted);margin-top:4px}
 
 /* Signboard panel */
-.board{background:var(--sign);color:#111;border-radius:var(--r-board);padding:clamp(24px,4vw,52px)}
+.board{background:var(--sign);color:var(--signInk);border-radius:var(--r-board);padding:clamp(24px,4vw,52px)}
 
 /* Forms */
-.form{background:#fff;border-radius:20px;padding:24px;display:grid;gap:12px;box-shadow:var(--shadow-float)}
+.form{background:var(--surface);border-radius:20px;padding:24px;display:grid;gap:12px;box-shadow:var(--shadow-float)}
 .form label{font-weight:600;font-size:15px;display:grid;gap:6px}
 .form input,.form select{font:16px var(--font-text);min-height:46px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);width:100%}
 .form input:focus,.form select:focus{outline:3px solid #ffd85a;border-color:var(--ink)}

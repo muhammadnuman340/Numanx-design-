@@ -1,0 +1,142 @@
+/* NumanX Ultra motion pack. OPT-IN: load after motion.css, with js/motion-ultra.js.
+   Every pattern is tagged with the lowest pricing tier it belongs to:
+   [T1] Essential  [T2] Brand-led  [T3] Signature.
+   Same rules as the base layer: never delay the menu, phone or booking button;
+   mostly transform/opacity; everything stops for prefers-reduced-motion. */
+
+/* ============ TEXT MOTION ============ */
+
+/* [T2] Letter-by-letter reveal. JS splits the text; the full text stays in aria-label */
+.split .ch{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);transition:opacity 400ms ease-out,transform 500ms var(--ease-out);transition-delay:calc(min(var(--c,0),40) * 22ms)}
+.split .w{display:inline-block;white-space:nowrap}
+.split.is-visible .ch{opacity:1;transform:none}
+
+/* [T2] Highlighter sweep behind key words */
+.mark{background:linear-gradient(var(--mark,var(--sign)),var(--mark,var(--sign))) 0 88%/0% .42em no-repeat;color:inherit;padding:0 .08em;transition:background-size 900ms var(--ease-out) 200ms}
+.mark.is-visible,.no-js .mark{background-size:100% .42em}
+
+/* [T2] Rotating word in a headline (pauses off-screen, stops for reduced motion) */
+.rotator{display:inline-grid;overflow:hidden;vertical-align:bottom}
+.rotator>span{grid-area:1/1;justify-self:start;display:inline-block;white-space:nowrap;color:var(--sign);transition:transform 450ms var(--ease-out),opacity 300ms ease}
+.rotator>span.out{transform:translateY(-100%);opacity:0}
+.rotator>span.pre{transform:translateY(100%);opacity:0;transition:none}
+:root:not([data-theme]) .rotator>span,:root[data-theme=cafe] .rotator>span{color:inherit;background:var(--sign);padding:0 .12em;border-radius:var(--r-sm)}
+
+/* [T2] Outline headline that fills on reveal */
+.outline{color:transparent;-webkit-text-stroke:1.5px var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-position 1.3s var(--ease-out)}
+.outline.is-visible,.no-js .outline{background-position:0 0}
+
+/* [T3] Moving gradient text. Dark bands only: a light ground loses contrast mid-sweep */
+.grad-text{background:linear-gradient(100deg,var(--onDeep) 20%,var(--sign) 50%,var(--onDeep) 80%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nx-grad 7s linear infinite}
+@keyframes nx-grad{to{background-position:-250% 0}}
+
+/* ============ COLOUR MOTION ============ */
+
+/* [T2] Page colour shifts per section: <body class="color-scroll">, <section data-bg data-ink> */
+.color-scroll{background:var(--page-bg,var(--bg));color:var(--page-ink,var(--ink));transition:background-color 700ms ease,color 700ms ease}
+.color-scroll [data-bg]{background:transparent}
+
+/* [T1] Scroll progress bar */
+.progress{position:fixed;inset:0 0 auto;height:4px;z-index:50;background:var(--sign);transform-origin:0 50%;transform:scaleX(var(--p,0));pointer-events:none}
+
+/* ============ LAYOUTS ============ */
+
+/* [T2] Bento grid: .w2 spans two columns, .h2 two rows */
+.bento{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,auto)}
+.bento>*{border-radius:var(--r-card);background:var(--surface);border:1px solid var(--line);padding:20px;overflow:hidden;position:relative}
+.bento .w2{grid-column:span 2}.bento .h2{grid-row:span 2}
+@media (max-width:899px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:559px){.bento{grid-template-columns:minmax(0,1fr)}.bento .w2{grid-column:auto}.bento .h2{grid-row:auto}}
+
+/* [T2] Split sticky: picture stays while steps scroll past and swap it */
+.split-sticky{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.ss-media{position:sticky;top:12vh;aspect-ratio:4/5;border-radius:var(--r-panel);overflow:hidden}
+.ss-media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 600ms ease,transform 900ms var(--ease-out)}
+.ss-media>.on{opacity:1;transform:none}
+.ss-steps>*{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.45;transition:opacity 400ms ease}
+.ss-steps>.on,.no-js .ss-steps>*{opacity:1}
+.no-js .ss-media>:first-child{opacity:1}
+@media (max-width:719px){
+  .split-sticky{grid-template-columns:minmax(0,1fr)}
+  .ss-media{top:0;aspect-ratio:16/9;z-index:1;border-radius:0 0 var(--r-panel) var(--r-panel)}
+  .ss-steps>*{min-height:48vh}
+}
+
+/* [T2] Snap row: native sideways scroller with buttons (safe on phones) */
+.snap-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding:4px var(--gutter) 14px;margin-inline:calc(var(--gutter) * -1);scrollbar-width:thin;overscroll-behavior-x:contain}
+.snap-row>*{flex:none;width:min(78%,320px);scroll-snap-align:start}
+.snap-ctrl{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
+.snap-ctrl button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:900}
+.snap-ctrl button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* [T3] Pinned sideways gallery: scroll down, cards travel left. Desktop mouse only;
+   phones and reduced motion get the native snap row instead (JS adds .on) */
+.pin-x .pin-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--gutter) 14px}
+.pin-x .pin-track>*{flex:none;width:min(78%,360px);scroll-snap-align:start}
+.pin-x.on .pin-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.pin-x .pin-sticky>*{width:100%}
+.pin-x.on .pin-track{overflow:visible;will-change:transform;transform:translateX(var(--tx,0))}
+
+/* [T2] Full-screen menu overlay (native <dialog>) */
+dialog.menu-overlay{margin:0;width:100%;max-width:100%;height:100dvh;max-height:none;border:0;padding:max(24px,4vw);box-sizing:border-box;background:var(--sign);color:var(--signInk);opacity:0;transition:opacity 250ms ease}
+dialog.menu-overlay.open{opacity:1}
+dialog.menu-overlay::backdrop{background:transparent}
+.menu-overlay nav{display:grid;gap:4px;margin-top:6vh}
+.menu-overlay nav a{font:900 clamp(40px,8vw,96px)/1.05 var(--font-display);letter-spacing:var(--track-tight);text-decoration:none;opacity:0;transform:translateY(30px);transition:opacity 400ms ease,transform 500ms var(--ease-out);transition-delay:calc(var(--n,0) * 60ms + 80ms)}
+.menu-overlay.open nav a{opacity:1;transform:none}
+.menu-overlay nav a:hover,.menu-overlay nav a:focus-visible{text-decoration:underline;text-decoration-thickness:4px;outline:none}
+
+/* ============ PROOF & RHYTHM ============ */
+
+/* [T2] Marquee: reviews or partner logos. Pauses on hover/focus */
+.marquee{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:16px;width:max-content;animation:nx-marquee var(--speed,40s) linear infinite}
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.marquee-track>*{flex:none}
+@keyframes nx-marquee{to{transform:translateX(calc(-50% - 8px))}}
+
+/* [T2] Count-up stat. The final number is in the HTML; JS only counts toward it */
+.count{font-variant-numeric:tabular-nums}
+
+/* ============ SIGNATURE (T3) ============ */
+
+/* [T3] Ambient particles: steam, petals or dust on a canvas behind the hero */
+.particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* [T3] Orbiting items around a centre dish or product */
+.orbit{position:relative;width:min(100%,420px);aspect-ratio:1;margin-inline:auto;container-type:inline-size}
+.orbit-center{position:absolute;inset:24%;border-radius:50%;display:grid;place-items:center;overflow:hidden;z-index:1}
+.orbit-ring{position:absolute;inset:0;animation:nx-spin 48s linear infinite}
+.orbit-item{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;transform:rotate(var(--a)) translateX(40cqw) rotate(calc(var(--a) * -1))}
+.orbit-item>*{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--surface);color:var(--ink);border:2px solid var(--sign);font-size:13px;font-weight:800;text-align:center;line-height:1.1;animation:nx-spin 48s linear infinite reverse}
+.orbit:hover .orbit-ring,.orbit:hover .orbit-item>*{animation-play-state:paused}
+@keyframes nx-spin{to{transform:rotate(360deg)}}
+
+/* [T3] Cut-out depth: huge word behind, subject in front, layers drift apart on scroll */
+.cutout{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:var(--r-panel);min-height:clamp(320px,50vw,560px);isolation:isolate}
+.cutout-word{grid-area:1/1;font:900 clamp(72px,20vw,260px)/.8 var(--font-display);letter-spacing:-.05em;text-transform:uppercase;margin:0;z-index:0;will-change:transform}
+.cutout-fg{grid-area:1/1;z-index:1;width:min(70%,460px);will-change:transform;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
+
+/* [T3] Stacking cards: each sticks and the one behind shrinks */
+.stack{display:grid;gap:22px}
+.stack-card{position:sticky;top:calc(80px + var(--n,0) * 14px);transform-origin:50% 0;transform:scale(var(--s,1));border-radius:var(--r-panel);padding:clamp(22px,4vw,44px);min-height:min(60vh,420px);border:2px solid var(--ink);background:var(--surface)}
+
+/* [T3] Pointer tilt card (mouse only) */
+.tilt3d{transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform 300ms var(--ease-out);transform-style:preserve-3d}
+.tilt3d.live{transition:transform 80ms linear}
+
+/* [T3] Cursor follower (mouse only; the real cursor stays visible) */
+.nx-cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--ink);pointer-events:none;z-index:60;transform:translate(var(--cx,-100px),var(--cy,-100px)) scale(var(--cs,1));transition:width 200ms,height 200ms,background-color 200ms;mix-blend-mode:difference;border-color:#fff}
+.nx-cursor.big{--cs:1.8;background:#fff}
+
+/* ============ Reduced motion ============ */
+@media (prefers-reduced-motion:reduce){
+  .split .ch,.mark,.outline,.ss-media>*,.ss-steps>*,.menu-overlay nav a{transition:none!important;opacity:1;transform:none}
+  .mark{background-size:100% .42em}
+  .outline{background-position:0 0}
+  .grad-text,.marquee-track,.orbit-ring,.orbit-item>*{animation:none!important}
+  .marquee{overflow-x:auto;-webkit-mask:none;mask:none}
+  .stack-card{transform:none}
+  .tilt3d{transform:none}
+  .nx-cursor{display:none}
+}

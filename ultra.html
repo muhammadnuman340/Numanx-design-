@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NumanX Ultra Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,800,100,1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/numanx.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/motion-ultra.css">
+<link rel="stylesheet" href="css/page-transitions.css">
+<script src="js/motion.js" defer></script>
+<script src="js/motion-ultra.js" defer></script>
+<style>
+/* Demo page only */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.themes{display:flex;gap:6px;flex-wrap:wrap}
+.themes button,.menu-btn{all:unset;cursor:pointer;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--font-text);display:inline-flex;align-items:center}
+.themes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.themes button:focus-visible,.menu-btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.menu-btn{border-color:var(--ink)}
+.t{display:inline-block;font:800 12px var(--font-text);padding:3px 9px;border-radius:999px;border:1.5px solid currentColor;vertical-align:middle;margin-left:8px;letter-spacing:0}
+.t.t1{opacity:.7}.t.t3{background:var(--sign);color:var(--signInk);border-color:var(--sign)}
+.k{font-size:13px;color:var(--muted);margin-top:10px}
+.hero{padding-top:28px}
+.hero .poster{margin-top:28px}
+.sub{font:800 clamp(22px,3vw,34px)/1.2 var(--font-display);margin-top:18px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:center}
+.fillA{background:radial-gradient(circle at 30% 30%,#ffd447,#e5372b 70%)}
+.fillB{background:linear-gradient(140deg,#1b1b1b,#6a6a6a)}
+.fillC{background:linear-gradient(135deg,#f3d6c4,#c98d6c)}
+.fillD{background:linear-gradient(135deg,#0b7a84,#7fd1c7)}
+.bento b.big{display:block;font:900 clamp(36px,5vw,56px)/1 var(--font-display)}
+.bento .art{position:absolute;inset:auto 0 0 0;height:45%}
+.bento p{color:var(--muted);margin-top:6px}
+.review{width:300px;border:1.5px solid var(--line);border-radius:var(--r-card);padding:16px;background:var(--surface)}
+.review p{font-size:15px}.review small{color:var(--muted)}
+.cs-sec{min-height:56vh;display:flex;align-items:center}
+.ss-steps h3{font-size:clamp(24px,3vw,34px)}.ss-steps p{color:inherit;opacity:.8;margin-top:8px;max-width:44ch}
+.slide{border-radius:var(--r-card);overflow:hidden;border:1.5px solid var(--line);background:var(--surface)}
+.slide div{height:220px}.slide p{padding:12px 14px;font:700 16px var(--font-display)}
+.hero-dark{position:relative;overflow:hidden;color:var(--onDeep);background:var(--deep)}
+.hero-dark .in{position:relative}
+.orbit-center{background:radial-gradient(circle at 35% 30%,#ffd447,#e5372b 60%,#5a160f);color:#fff;font:900 22px var(--font-display)}
+.cutout{background:var(--sign);color:var(--signInk)}
+.stack-card h3{font-size:clamp(24px,3vw,36px)}.stack-card p{color:var(--muted);margin-top:8px;max-width:50ch}
+.stack-card:nth-child(2){background:var(--soft)}
+.stack-card:nth-child(3){background:var(--sign);color:var(--signInk);border-color:var(--signInk)}
+.stack-card:nth-child(3) p{color:inherit;opacity:.8}
+.tilts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:22px}
+.tilts>div{border-radius:var(--r-card);border:2px solid var(--ink);overflow:hidden;background:var(--surface)}
+.tilts>div div{height:170px}.tilts p{padding:12px 14px;font-weight:700}
+table.tiers{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.tiers th,.tiers td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tiers th{font-family:var(--font-display)}
+.menu-overlay .close{all:unset;cursor:pointer;font:800 16px var(--font-text);min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid currentColor}
+</style>
+</head>
+<body class="has-cursor">
+<div class="progress" aria-hidden="true"></div>
+
+<header class="band hero"><div class="in">
+  <div class="top">
+    <a class="brand" href="index.html"><i>N</i>NumanX Ultra</a>
+    <div class="themes" role="group" aria-label="Theme">
+      <button type="button" data-set="" aria-pressed="true">Signboard</button>
+      <button type="button" data-set="luxe" aria-pressed="false">Luxe</button>
+      <button type="button" data-set="clinic" aria-pressed="false">Clinic</button>
+      <button type="button" data-set="cafe" aria-pressed="false">Café</button>
+      <button type="button" class="menu-btn" data-menu="menu">Menu ☰</button>
+    </div>
+  </div>
+  <h1 class="poster split">Websites that move people to book.</h1>
+  <p class="sub">Built for <span class="rotator" data-words="restaurants, clinics, cafés, hotels, salons">restaurants</span></p>
+  <p class="k">Letter reveal <span class="t">T2</span> · rotating word <span class="t">T2</span> · scroll progress bar at the top <span class="t t1">T1</span> · full-screen menu <span class="t">T2</span> · cursor follower on a mouse <span class="t t3">T3</span>. Switch themes above: every pattern follows.</p>
+</div></header>
+
+<dialog class="menu-overlay" id="menu" aria-label="Menu">
+  <button class="close" data-close>Close ✕</button>
+  <nav><a href="#text">Text</a><a href="#colour">Colour</a><a href="#layouts">Layouts</a><a href="#signature">Signature</a><a href="#tiers">Tiers</a></nav>
+</dialog>
+
+<section class="band soft" id="text"><div class="in g2">
+  <div>
+    <h2 class="outline" style="font-size:clamp(40px,6vw,76px)">Fresh off the coals</h2>
+    <p class="k">Outline headline that fills on reveal <span class="t">T2</span></p>
+  </div>
+  <div>
+    <p class="lead" style="font-size:22px;color:var(--ink)">Every Friday we light the coals at five, so the sajji is <mark class="mark">ready by eight</mark> and the naan comes out <mark class="mark">straight from the tandoor</mark>.</p>
+    <p class="k">Highlighter sweep behind key words <span class="t">T2</span></p>
+  </div>
+</div></section>
+
+<section class="band dark"><div class="in">
+  <h2 class="grad-text" style="font-size:clamp(36px,6vw,72px)">A table worth waiting for.</h2>
+  <p class="k" style="color:inherit;opacity:.75">Moving gradient text, dark bands only <span class="t t3">T3</span></p>
+</div></section>
+
+<div class="color-scroll" id="colour">
+  <section class="band cs-sec" data-bg="var(--soft)"><div class="in"><h2>The page changes colour as you scroll <span class="t">T2</span></h2><p class="lead">Each section sets the page colour when it reaches the middle of the screen. Keep it to three colours from the theme.</p></div></section>
+  <section class="band cs-sec" data-bg="var(--sign)" data-ink="var(--signInk)"><div class="in"><h2>Now the signature colour</h2><p class="lead" style="color:inherit;opacity:.85">One loud moment, then back to calm.</p></div></section>
+  <section class="band cs-sec" data-bg="var(--deep)" data-ink="var(--onDeep)"><div class="in"><h2>Then night for the dinner menu</h2><p class="lead" style="color:inherit;opacity:.8">Works in every theme because it uses the theme's own tokens.</p></div></section>
+</div>
+
+<section class="band" id="layouts"><div class="in">
+  <h2 class="reveal">Bento grid <span class="t">T2</span></h2>
+  <p class="lead reveal">Mixed-size tiles for proof, hours and the signature item. Count-up numbers <span class="t">T2</span> start at zero and land on the real figure, which is already in the HTML.</p>
+  <div class="bento" style="margin-top:22px">
+    <div class="w2 h2 reveal"><h3>Signature sajji</h3><p>Whole leg, slow over coals for four hours.</p><div class="art fillA"></div></div>
+    <div class="reveal"><b class="big count">1,200</b><p>Google reviews</p></div>
+    <div class="reveal"><b class="big count">4.8★</b><p>Average rating</p></div>
+    <div class="w2 reveal"><h3>Open till 1 am</h3><p>Family hall, free parking, WhatsApp booking.</p></div>
+  </div>
+  <p class="k" style="margin-top:22px">Review marquee, pauses on hover <span class="t">T2</span>. Sample reviews.</p>
+  <div class="marquee" style="margin-top:10px"><div class="marquee-track">
+    <div class="review"><p>Best sajji in Quetta, booked in a minute on WhatsApp.</p><small>Ahmed K.</small></div>
+    <div class="review"><p>Clean family hall and the staff remembered our order.</p><small>Sana R.</small></div>
+    <div class="review"><p>Kashmiri chai was perfect. Parking was easy.</p><small>Bilal M.</small></div>
+    <div class="review"><p>Came for dinner, stayed for the kheer.</p><small>Hina S.</small></div>
+  </div></div>
+</div></section>
+
+<section class="band soft"><div class="in">
+  <h2>Split sticky <span class="t">T2</span></h2>
+  <p class="lead">The picture stays while the story scrolls past and swaps it. On phones the picture pins to the top.</p>
+  <div class="split-sticky" style="margin-top:24px">
+    <div class="ss-media"><div class="fillA"></div><div class="fillB"></div><div class="fillC"></div></div>
+    <div class="ss-steps">
+      <div><h3>1. Fire</h3><p>Coals lit at five. Real wood, no gas, so the smoke gets into the meat.</p></div>
+      <div><h3>2. Spice</h3><p>Salt, black pepper and lemon. Nothing hides the taste of the meat.</p></div>
+      <div><h3>3. Serve</h3><p>Straight to the table with rice, raita and fresh naan.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Snap row <span class="t">T2</span></h2>
+  <p class="lead">A native sideways scroller with buttons and arrow keys. Safe on phones, no scroll-jacking.</p>
+  <div class="snap-ctrl" data-snap="row1"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div>
+  <div class="snap-row" id="row1" aria-label="Dishes">
+    <div class="slide"><div class="fillA"></div><p>Mutton sajji</p></div>
+    <div class="slide"><div class="fillB"></div><p>Family hall</p></div>
+    <div class="slide"><div class="fillC"></div><p>Kheer</p></div>
+    <div class="slide"><div class="fillD"></div><p>Mint lemonade</p></div>
+    <div class="slide"><div class="fillA"></div><p>Chicken karahi</p></div>
+  </div>
+</div></section>
+
+<section class="pin-x"><div class="pin-sticky"><div>
+  <div class="in" style="padding:0 var(--gutter)"><h2>Pinned gallery <span class="t t3">T3</span></h2><p class="lead">On a laptop, scrolling down moves the cards sideways. On phones it is the same native scroller as above.</p></div>
+  <div class="pin-track" style="margin-top:24px">
+    <div class="slide"><div class="fillC"></div><p>Skin consultation</p></div>
+    <div class="slide"><div class="fillD"></div><p>Dental check-up</p></div>
+    <div class="slide"><div class="fillB"></div><p>Laser room</p></div>
+    <div class="slide"><div class="fillA"></div><p>Results gallery</p></div>
+    <div class="slide"><div class="fillC"></div><p>Aftercare</p></div>
+    <div class="slide"><div class="fillD"></div><p>Book a visit</p></div>
+  </div>
+</div></div></section>
+
+<section class="band hero-dark" id="signature">
+  <canvas class="particles" data-kind="steam" data-color="#ffffff" aria-hidden="true"></canvas>
+  <div class="in g2">
+    <div>
+      <span class="tag">Signature</span>
+      <h2 style="margin-top:12px;color:inherit">Orbiting dish + steam <span class="t t3">T3</span></h2>
+      <p class="lead" style="color:inherit;opacity:.8">Sides circle the main dish; steam drifts up behind. Pauses on hover and when off screen.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn wa" href="#">Book a table</a><a class="btn ghost" href="#">View menu</a></div>
+    </div>
+    <div class="orbit">
+      <div class="orbit-center">Sajji</div>
+      <div class="orbit-ring">
+        <div class="orbit-item"><span>Rice</span></div><div class="orbit-item"><span>Naan</span></div><div class="orbit-item"><span>Raita</span></div>
+        <div class="orbit-item"><span>Lemon</span></div><div class="orbit-item"><span>Salad</span></div><div class="orbit-item"><span>Chilli</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band"><div class="in">
+  <h2>Cut-out depth <span class="t t3">T3</span></h2>
+  <p class="lead">A huge word behind, the dish in front, drifting apart as you scroll. In real projects the dish is a photo with the background removed.</p>
+  <div class="cutout" style="margin-top:22px">
+    <p class="cutout-word" aria-hidden="true">Sajji</p>
+    <svg class="cutout-fg" viewBox="0 0 400 260" role="img" aria-label="Plate of sajji">
+      <ellipse cx="200" cy="200" rx="190" ry="48" fill="#f4f1ea"/><ellipse cx="200" cy="196" rx="150" ry="34" fill="#e7e1d4"/>
+      <ellipse cx="200" cy="160" rx="120" ry="62" fill="#9b4a1c"/><ellipse cx="180" cy="140" rx="70" ry="34" fill="#c46a2c"/>
+      <ellipse cx="160" cy="128" rx="26" ry="12" fill="#e59a4e" opacity=".8"/><circle cx="292" cy="178" r="20" fill="#f6d52e"/><circle cx="110" cy="184" r="14" fill="#7cb342"/>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band soft"><div class="in">
+  <h2>Stacking cards <span class="t t3">T3</span></h2>
+  <p class="lead">Each card sticks and the one behind shrinks a little. For packages, treatments or a three-course menu.</p>
+  <div class="stack" style="margin-top:24px">
+    <div class="stack-card"><h3>Basic consultation</h3><p>Twenty minutes, report on WhatsApp the same day.</p><p class="price" style="margin-top:18px">Rs 2,000</p></div>
+    <div class="stack-card"><h3>Skin plan</h3><p>Consultation, two follow-ups and a home-care routine.</p><p class="price" style="margin-top:18px">Rs 9,500</p></div>
+    <div class="stack-card"><h3>Full treatment</h3><p>Six sessions with before and after photos at each visit.</p><p class="price" style="margin-top:18px">Rs 38,000</p></div>
+  </div>
+  <p class="k">Sample prices. Prices never animate, only the cards move.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Tilt cards <span class="t t3">T3</span></h2>
+  <p class="lead">Cards lean toward a mouse pointer. On phones they sit still.</p>
+  <div class="tilts">
+    <div class="tilt3d"><div class="fillA"></div><p>Seasonal special</p></div>
+    <div class="tilt3d"><div class="fillC"></div><p>Bridal glow package</p></div>
+    <div class="tilt3d"><div class="fillD"></div><p>Kids' dental day</p></div>
+  </div>
+  <p class="k">Page transitions <span class="t t3">T3</span>: open <a class="sweep" href="motion.html">the base motion page</a> in Chrome or Safari 18+ and the page slides across instead of flashing.</p>
+</div></section>
+
+<section class="band soft" id="tiers"><div class="in">
+  <h2>What goes in each tier</h2>
+  <table class="tiers">
+    <thead><tr><th>Tier</th><th>Ultra patterns</th><th>Sell to</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 Essential</b></td><td>Scroll progress bar</td><td>Cafés, GP clinics, labs</td></tr>
+      <tr><td><b>2 Brand-led</b></td><td>Letter reveal, highlighter, rotating word, outline fill, colour scroll, bento, split sticky, snap row, menu overlay, marquee, count-up</td><td>Upscale restaurants, dental, skin, hotels</td></tr>
+      <tr><td><b>3 Signature</b></td><td>Gradient text, pinned gallery, particles, orbit, cut-out depth, stacking cards, tilt, cursor, page transitions</td><td>Flagship venues, big aesthetic clinics</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="in"><span class="small">NumanX Design · ultra pack is opt-in: load css/motion-ultra.css and js/motion-ultra.js only on Tier 2–3 sites.</span></div></footer>
+
+<script>
+{
+  const root = document.documentElement, btns = document.querySelectorAll(".themes [data-set]");
+  const set = (t) => { if (t) root.dataset.theme = t; else delete root.dataset.theme; btns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.set === t)); try { localStorage.setItem("nx-theme", t); } catch (e) {} };
+  btns.forEach((b) => b.addEventListener("click", () => set(b.dataset.set)));
+  try { const s = localStorage.getItem("nx-theme"); if (s) set(s); } catch (e) {}
+}
+</script>
+</body>
+</html>
