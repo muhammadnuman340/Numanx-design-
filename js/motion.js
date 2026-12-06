@@ -3,8 +3,15 @@
   document.documentElement.classList.remove("no-js");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Scroll reveal + masked images, staggered per parent, each runs once
-  const targets = document.querySelectorAll(".reveal, .mask");
+  // Number children for staggers (path steps, chart bars)
+  document.querySelectorAll(".path-steps li, .bars .b").forEach((el) => {
+    const group = el.closest(".path-steps, .bars");
+    const list = [...group.querySelectorAll(el.matches("li") ? "li" : ".b")];
+    el.style.setProperty("--n", list.indexOf(el));
+  });
+
+  // Scroll reveal, masked images, path steps and charts: staggered, each runs once
+  const targets = document.querySelectorAll(".reveal, .mask, .path-steps, .bars, .donut");
   if (reduce || !("IntersectionObserver" in window)) {
     targets.forEach((el) => el.classList.add("is-visible"));
   } else {
@@ -92,5 +99,46 @@
       if (e.key === "End") set(100);
     });
     set(50);
+  });
+
+  // Subtle parallax: 0.85x scroll speed, max 40px, mouse devices only
+  const layers = [...document.querySelectorAll(".parallax")];
+  if (layers.length && !reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = innerHeight;
+      layers.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const shift = Math.max(-40, Math.min(40, (r.top + r.height / 2 - vh / 2) * -0.15));
+        el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+      });
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  // Slide-over drawer: <button data-drawer="id"> opens <dialog class="drawer" id="id">
+  document.querySelectorAll("dialog.drawer").forEach((d) => {
+    const close = () => {
+      if (!d.open) return;
+      d.classList.remove("open");
+      if (reduce) return d.close();
+      const done = () => { clearTimeout(t); d.removeEventListener("transitionend", done); d.close(); };
+      const t = setTimeout(done, 450);
+      d.addEventListener("transitionend", done);
+    };
+    d.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
+    d.addEventListener("click", (e) => {
+      if (e.target.closest("[data-close]")) return close();
+      const r = d.getBoundingClientRect();
+      if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) close();
+    });
+    document.querySelectorAll(`[data-drawer="${d.id}"]`).forEach((b) =>
+      b.addEventListener("click", () => {
+        d.showModal();
+        requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("open")));
+      }));
   });
 })();
