@@ -3,7 +3,7 @@
   color-scheme:light;
   --sign:#ffc414; --signInk:#111;
   --bg:#fff; --ink:#111; --muted:#5c5c5c; --line:#ececea; --soft:#fafaf8;
-  --wa:#1faa59; --waD:#178a47; --red:#e5372b;
+  --wa:#157a3f; --waD:#106233; /* v1.1: was #1faa59 (3.0:1 with white text, failed AA) */ --red:#e5372b;
   --font-display:Archivo,Inter,sans-serif;
   --font-text:Inter,system-ui,sans-serif;
   --font-urdu:"Noto Nastaliq Urdu",serif;

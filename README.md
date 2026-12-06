@@ -41,7 +41,7 @@ The design system behind NumanX Studio pages: colours, type, and ready-made comp
 | `--muted` | `#5c5c5c` | Secondary text |
 | `--line` | `#ececea` | Hairlines, card borders |
 | `--soft` | `#fafaf8` | Alternate bands |
-| `--wa` / `--waD` | `#1faa59` / `#178a47` | WhatsApp action only |
+| `--wa` / `--waD` | `#157a3f` / `#106233` | WhatsApp action only (white label 5.4:1; was `#1faa59`, which failed contrast) |
 | `--red` | `#e5372b` | Focus ring |
 
 ## Type

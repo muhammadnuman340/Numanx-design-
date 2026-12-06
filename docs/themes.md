@@ -43,3 +43,4 @@ Yellow is never a text colour on white. Where a pattern colours a word (rotating
 - Spacing scale `--s-1` to `--s-8`
 - Yellow text selection, tabular numbers on prices
 - Text on yellow uses `--signInk` everywhere instead of hard-coded black
+- WhatsApp green darkened to `#157a3f` (hover `#106233`): white button labels were 3.0:1 on `#1faa59`, now 5.4:1. Matches the NumanX design system's `whatsapp-strong`
