@@ -27,6 +27,7 @@ The design system behind NumanX Studio pages: colours, type, and ready-made comp
 | `docs/sections.md` | The 8-slot system and every new section |
 | `docs/motion.md` | Motion guide: timings, page blueprints for restaurants and clinics, pricing tiers, reference gallery |
 | `docs/reference/master-web-animation-handbook.pdf` | Source handbook the motion layer is based on |
+| `docs/quality-check.md` | The check to run on every page before a client sees it: what to fix, what to ignore |
 
 ## Use it
 

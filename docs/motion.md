@@ -134,6 +134,8 @@ Handbook section 05 lists 14 sites as visual anchors for client calls. This is w
 
 Tier 3 pieces are custom per client. Quote them separately; don't add them to the shared layer.
 
+For new restaurant and hotel ideas, browse the [Awwwards Hotel & Restaurant gallery](https://www.awwwards.com/websites/hotel-restaurant/). Add anything worth keeping to the table above in the same way: the idea, the NumanX class that does it (or "Not built"), and its tier. Take the idea, never the site's colours or fonts.
+
 ## Checklist before delivery
 
 - [ ] Main button and phone number visible and clickable within the first second
